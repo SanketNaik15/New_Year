@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little New Year Surprise</title>
+<style>
+:root{--wine:#571d2b;--wine2:#7c3040;--cream:#fff1e8;--pink:#f4c4c8;--gold:#e9c58a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 25%,#713044,#210e18 75%);color:var(--cream);font-family:Georgia,serif;overflow:hidden}
+button,input{font:inherit}
+.screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:22px;transition:opacity .8s ease,transform .8s ease}
+.intro{z-index:2;flex-direction:column;text-align:center}
+.intro.hide{opacity:0;transform:scale(.94) translateY(-25px);pointer-events:none}
+.kicker{font:600 12px/1.4 Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#e9c5c5;margin-bottom:26px}
+.name-wrap{margin-bottom:28px}
+.recipient-label{font:11px Arial,sans-serif;letter-spacing:2px;color:#f4d8d6}
+.envelope-button{border:0;background:transparent;cursor:pointer;padding:0;filter:drop-shadow(0 22px 24px #10070a99);transition:transform .3s}
+.envelope-button:hover{transform:translateY(-7px) scale(1.025)}
+.envelope{position:relative;width:min(300px,78vw);height:190px;background:#e8bfc0;border-radius:8px;overflow:visible;perspective:700px}
+.env-back{position:absolute;inset:0;background:#dcaeb1;border-radius:8px}
+.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#b95e70,#813448);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:3;border-radius:0 0 8px 8px}
+.env-side{position:absolute;inset:0;background:linear-gradient(35deg,#a34b60,#d88a91);clip-path:polygon(0 0,50% 58%,0 100%);z-index:2}
+.env-side.right{clip-path:polygon(100% 0,50% 58%,100% 100%);background:linear-gradient(325deg,#8c344b,#d47e8b)}
+.flap{position:absolute;inset:0 0 auto;height:115px;background:#efc9c7;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:4;transition:transform .8s ease}
+.seal{position:absolute;z-index:5;left:50%;top:55%;transform:translate(-50%,-50%);width:43px;height:43px;border-radius:50%;background:#a33e54;color:#ffe7df;display:grid;place-items:center;font-size:22px;box-shadow:0 3px 10px #59202c88}
+.mini-letter{position:absolute;z-index:2;left:8%;width:84%;height:145px;bottom:12px;background:#fff7ed;color:#78364a;border-radius:4px;display:flex;align-items:center;justify-content:center;font-style:italic;font-size:22px;transition:transform 1s cubic-bezier(.2,.8,.2,1),z-index .1s .4s}
+.envelope.open .flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .mini-letter{transform:translateY(-115px);z-index:4}
+.hint{font:15px Arial,sans-serif;color:#f0cfd0;margin-top:27px}
+.hint strong{display:block;font:italic 24px Georgia,serif;color:#fff;margin-bottom:8px}
+.tap{margin-top:20px;font:11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#d9aeb4;animation:pulse 1.7s infinite}
+@keyframes pulse{50%{opacity:.45}}
+.greeting{z-index:1;opacity:0;pointer-events:none;transform:translateX(7%) scale(.97);background:linear-gradient(155deg,#792e40,#4d1b2a 68%,#35131f);overflow-y:auto;align-items:flex-start;justify-content:center;overscroll-behavior:contain}
+.greeting.show{opacity:1;pointer-events:auto;transform:none}
+.greeting-inner{width:min(680px,100%);text-align:center;padding:58px 0 28px;margin:auto;animation:rise 1s both}
+@keyframes rise{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:none}}
+.photo-frame{width:min(310px,68vw);aspect-ratio:1.42/1;margin:0 auto 18px;padding:7px;background:#f4e8d9;box-shadow:0 12px 28px #1c091077;transform:rotate(-1deg)}
+.photo-frame img{width:100%;height:100%;object-fit:cover;display:block;background:linear-gradient(135deg,#d6a2a5,#f3d7cd)}
+.photo-placeholder{height:100%;display:flex;align-items:center;justify-content:center;color:#7e5260;font:italic 16px Arial,sans-serif}
+h1{font-size:clamp(34px,7vw,58px);line-height:1.12;margin:0 10px 24px;color:#fff0e9;text-shadow:0 3px 2px #210b12}
+h1 span{white-space:nowrap}
+.message{font-size:clamp(17px,3vw,23px);font-style:italic;line-height:1.55;color:#f7d9d8;margin:0 auto 14px;max-width:650px;padding:0 14px}
+.chapter{font-size:clamp(21px,3.5vw,30px);font-style:italic;color:#f8ded9;margin:15px 0}
+.last{font-size:clamp(19px,3vw,24px);font-style:italic;color:#f7d9d8;margin-top:20px}
+.heart{color:#e84d61;font-style:normal}
+.photo-tools{font:12px Arial,sans-serif;color:#f3cfd0;margin:0 auto 10px}
+.photo-tools input{max-width:220px;color:#f8e3df}
+.back{position:fixed;top:18px;left:18px;border:1px solid #ffffff55;color:#fff;background:#ffffff12;border-radius:25px;padding:9px 15px;font:12px Arial,sans-serif;cursor:pointer;z-index:5}
+@media(max-height:700px){.envelope{height:155px}.flap{height:95px}.mini-letter{height:120px}.hint{margin-top:18px}.kicker{margin-bottom:16px}}
+</style>
+</head>
+<body>
+<section class="screen intro" id="intro">
+  <div class="kicker">A little New Year surprise</div>
+  <div class="name-wrap recipient-label" id="recipientLabel">A SURPRISE JUST FOR YOU</div>
+  <button class="envelope-button" id="openEnvelope" aria-label="Open the envelope">
+    <div class="envelope" id="envelope">
+      <div class="env-back"></div>
+      <div class="mini-letter" id="miniLetter">
+          For&nbsp;&nbsp;<span id="letterName">&lt;name&gt;</span>&nbsp;♥
+      </div>
+      <div class="env-side"></div><div class="env-side right"></div>
+      <div class="env-front"></div><div class="flap"></div><div class="seal">♥</div>
+    </div>
+  </button>
+  <div class="hint"><strong>There’s something special for you</strong>Try clicking on the letter popping out of the envelope.</div>
+  <div class="tap">Tap the envelope to open</div>
+</section>
+
+<section class="screen greeting" id="greeting">
+  <button class="back" id="backButton">← Back</button>
+  <div class="greeting-inner">
+    <div class="photo-frame">
+      <img id="chosenPhoto" src="photo.jpg" alt="Our Photo">
+    </div>
+    <h1>Happy New Year,<br><span id="headingName">my love.</span> <span class="heart">❤️</span></h1>
+    <p class="message">
+❤️🎉 Happy New Year, My Beautiful Love! 🥹😘💖 You are the best thing that has ever happened to me. 🫶🏻🥰 I feel so lucky and blessed to have you in my life. ❤️✨ May this year bring you endless happiness, success, and smiles. 🌸🧿💫 I wish to make more beautiful memories with you. 📸💕 No matter what happens, I'll always be there to hold your hand. 🤝❤️ I hope our love grows stronger with every passing day. 🥺💞 You are my today, tomorrow, and every beautiful forever. 🌍💍❤️ Thank you for being my happiness and my favourite person. 😘🫂💗 I love you endlessly, baby! Here's to another year of us! 🥂🎆💋❤️</p>
+    <p class="chapter">2027 → Our next chapter.</p>
+    <p class="last">Let’s make 2027 ours. <span class="heart">❤️</span></p>
+  </div>
+</section>
+<script>
+const intro=document.getElementById('intro');
+const greeting=document.getElementById('greeting');
+const envelope=document.getElementById('envelope');
+// CHANGE THIS NAME to personalise the card.Your Name
+const recipientName = "Ruth";
+const letterName=document.getElementById('letterName');
+const headingName=document.getElementById('headingName');
+const miniLetter=document.getElementById('miniLetter');
+let opened=false;
+function nameText(){return recipientName.trim() || 'my love';}
+letterName.textContent = nameText();
+headingName.textContent = nameText()==='my love' ? 'my love.' : nameText()+'.';
+document.getElementById('openEnvelope').addEventListener('click',()=>{
+  if(opened) return;
+  opened=true;
+  const name=nameText();
+  letterName.textContent=name;
+  headingName.textContent=name==='my love'?'my love.':name+'.';
+  envelope.classList.add('open');
+  document.querySelector('.tap').textContent='Now tap the letter ♥';
+  setTimeout(()=>miniLetter.classList.add('ready'),650);
+});
+miniLetter.addEventListener('click',(event)=>{
+  event.stopPropagation();
+  if(!opened) return;
+  intro.classList.add('hide');
+  setTimeout(()=>greeting.classList.add('show'),350);
+});
+document.getElementById('backButton').addEventListener('click',()=>{
+  greeting.classList.remove('show');
+  intro.classList.remove('hide');
+  opened=false;
+  envelope.classList.remove('open');
+  document.querySelector('.tap').textContent='Tap the envelope to open';
+});
+document.getElementById('photoInput').addEventListener('change',(event)=>{
+  const file=event.target.files && event.target.files[0];
+  if(!file) return;
+  const url=URL.createObjectURL(file);
+  const img=document.getElementById('chosenPhoto');
+  img.src=url;img.hidden=false;
+  document.getElementById('photoPlaceholder').hidden=true;
+});
+</script>
+</body>
+</html>
